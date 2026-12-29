@@ -26,10 +26,16 @@ const detail = $('#detail'), zoom = $('#zoom');
 const shots = scenes.flatMap(scene => scene.shots);
 let current = 0, format = 'h';
 const done = new Set();
+// Keep the original location identifiers for existing media and saved takes.
+const mediaId = scene => scene.mediaId ?? scene.id;
+function storageKey(key) {
+  const scene = scenes.find(s => s.id === key.slice(0,2));
+  return 'umsha40' + mediaId(scene) + key.slice(2);
+}
 for (const shot of shots) {
   for (const suffix of ['H','V']) {
     const key = shot.id + suffix;
-    try { if (localStorage.getItem('umsha40'+key)==='1') done.add(key); } catch {}
+    try { if (localStorage.getItem(storageKey(key))==='1') done.add(key); } catch {}
   }
 }
 function updateProgress() {
@@ -45,7 +51,7 @@ function updateProgress() {
 $('#places').innerHTML = scenes.map((s,i) => `
   <button class="card" data-scene="${i}" id="s${s.id}">
     <span class="photo">
-      <img src="assets/${s.id}.webp" alt="">
+      <img src="assets/${mediaId(s)}.webp" alt="">
       <b>${s.id}</b><small id="mark${i}" hidden></small><time>${s.time}</time>
     </span>
     <span class="caption">
@@ -81,7 +87,9 @@ views.forEach(button => button.onclick = () => {
 // Each sheet holds four locations, one row of three frames per location.
 function sketch(i,j) {
   const title = scenes[i].shots[j].title;
-  return `<span class="frame"><img src="assets/planos${i<4?1:2}.png" alt="${title}" style="left:-${j*100}%;top:-${i%4*100}%;--origin:${(j+.5)*100/3}% ${(i%4+.5)*25}%"></span>`;
+  const index = Number(mediaId(scenes[i])) - 1;
+  const row = index % 4;
+  return `<span class="frame"><img src="assets/planos${index<4?1:2}.png" alt="${title}" style="left:-${j*100}%;top:-${row*100}%;--origin:${(j+.5)*100/3}% ${(row+.5)*25}%"></span>`;
 }
 function take(t,suffix) {
   const id = t.id+suffix;
@@ -95,17 +103,17 @@ function cameraPlan(t) {
   return `<details class="diagram">
     <summary>Posición de cámara</summary>
     <svg viewBox="0 0 300 152" role="img" aria-label="Vista superior: ${t.camera}">
-      <circle cx="78" cy="76" r="54" stroke="#b9bbb5" stroke-dasharray="3 4" fill="none"/>
+      <circle cx="78" cy="76" r="54" stroke="var(--edge)" stroke-dasharray="3 4" fill="none"/>
       <g transform="translate(78 76) rotate(${rotation})">
-        <path d="M0 48 -19 -5H19Z" fill="#ed561c24"/>
-        <path d="M-9 48h18v12H-9zM-5 42h10v5H-5z" fill="#dc4a15"/>
+        <path d="M0 48 -19 -5H19Z" fill="var(--accent)" opacity=".2"/>
+        <path d="M-9 48h18v12H-9zM-5 42h10v5H-5z" fill="var(--accent)" stroke="var(--ink)"/>
       </g>
       ${pov ? '<path d="M78 104V29m-7 7 7-7 7 7" stroke="#222" stroke-width="2" fill="none"/>' :
         '<ellipse cx="78" cy="76" rx="16" ry="6" fill="#aaa"/><circle cx="78" cy="76" r="9"/><path d="M73 87h10l-5 7z"/>'}
       <g font-size="12" fill="currentColor">
         <text x="155" y="35" font-weight="700">Vista superior</text>
         <text x="155" y="59">${subject} ${pov?'↑':'↓'}</text>
-        <text x="155" y="82" fill="#b63c0d">${pov?'Cámara de pecho':'Cámara · '+angle[0]}</text>
+        <text x="155" y="82" fill="var(--ink)">${pov?'Cámara de pecho':'Cámara · '+angle[0]}</text>
         <text x="155" y="105">Inclinación ${t.camera.split(' · ')[0]}</text>
       </g>
     </svg>
@@ -127,7 +135,7 @@ function shotCard(t,i,j) {
 function sceneContent(s,i) {
   const voice = s.shots.find(t=>t.line);
   return `<div class="intro">
-    ${photo(s.id+'.webp',s.place)}
+    ${photo(mediaId(s)+'.webp',s.place)}
     <div><h2 id="title-${i}">${s.place}</h2><p><b>${s.name}.</b> ${s.direction}</p>
     ${voice ? `<blockquote><small>${voice.id} · ${voice.voice} · ${voice.time}</small>${voice.line}</blockquote>` : '<blockquote>Sin diálogo · Música y sonido ambiente</blockquote>'}</div>
   </div>
@@ -159,7 +167,7 @@ detail.onchange = ({target}) => {
   const key = target.dataset.key;
   if (!key) return;
   if (target.checked) done.add(key); else done.delete(key);
-  try { localStorage.setItem('umsha40'+key,target.checked?'1':'0'); } catch {}
+  try { localStorage.setItem(storageKey(key),target.checked?'1':'0'); } catch {}
   updateProgress();
 };
 const guide = `<div class="notes">${notes.map(n=>`<h3>${n.name}</h3><p>${n.body}</p>`).join('')}

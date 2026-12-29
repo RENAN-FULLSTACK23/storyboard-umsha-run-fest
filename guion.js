@@ -4,7 +4,7 @@ const scenes = [
         "place":  "San Juan de Urifico",
         "name":  "La partida",
         "time":  "00:00 – 00:07",
-        "direction":  "El grupo se prepara en el campo. P1 mira hacia los demás y termina la pregunta mirando al lente. La respuesta llegará en las letras de Rioja.",
+        "direction":  "El grupo se prepara en el campo. P1 mira hacia los demás y termina la pregunta mirando al lente. La respuesta llegará en la calle de tierra.",
         "shots":  [
                       {
                           "id":  "01-A",
@@ -46,91 +46,93 @@ const scenes = [
     },
     {
         "id":  "02",
-        "place":  "Letras de Rioja",
+        "mediaId":  "03",
+        "place":  "Calle de tierra",
         "name":  "La respuesta",
         "time":  "00:07 – 00:11",
-        "direction":  "P2 levanta la mano desde el césped. Su primer «yo» responde a P1. Mantener al elenco alejado de la calzada.",
+        "direction":  "P2 ensaya dos pasos en la calle despejada, se planta en su marca y dice la frase con orgullo. La cámara permanece fuera de su trayectoria.",
         "shots":  [
                       {
                           "id":  "02-A",
                           "time":  "00:07 – 00:08",
-                          "title":  "Terrestre · Plano general",
-                          "camera":  "+5° · giro 30° · altura 1 m",
-                          "voice":  "",
-                          "line":  "",
-                          "action":  "Desde el jardín, encuadra las letras y las palmeras. Foco en RIOJA. P2 entra por la izquierda.",
-                          "h":  "Incluye «Bienvenidos» y la línea de palmeras.",
-                          "v":  "Retrocede sobre el césped hasta que entre RIOJA. Omite la palabra inferior si hace falta.",
-                          "audio":  "Entra percusión con el paso. Conserva el viento en las palmas."
-                      },
-                      {
-                          "id":  "02-B",
-                          "time":  "00:08 – 00:10",
-                          "title":  "Terrestre · Plano medio corto",
-                          "camera":  "0° · giro 0° · ojos de P2 · distancia 1,5 m",
-                          "voice":  "P2 · Niño 1",
-                          "line":  "«¡Yo corro por deporte!»",
-                          "action":  "P2 responde con una sonrisa y la mano arriba. Foco al ojo, cámara quieta. Baja el trípode a su altura.",
-                          "h":  "P2 al tercio izquierdo y letras a la derecha.",
-                          "v":  "Rostro centrado. Deja espacio para que entre la mano.",
-                          "audio":  "Voz limpia. Evita que el tránsito tape el «yo»."
-                      },
-                      {
-                          "id":  "02-C",
-                          "time":  "00:10 – 00:11",
-                          "title":  "Terrestre · Perfil en movimiento",
-                          "camera":  "0° · giro 90° · altura 90 cm",
-                          "voice":  "",
-                          "line":  "",
-                          "action":  "P2 baja la mano y arranca por el césped. Paneo corto a la derecha siguiendo el torso.",
-                          "h":  "Deja dos tercios delante de P2.",
-                          "v":  "Sigue el hombro y conserva la mano dentro del cuadro.",
-                          "audio":  "Empalma el brazo al bajar con el braceo de P3."
-                      }
-                  ]
-    },
-    {
-        "id":  "03",
-        "place":  "Calle de tierra",
-        "name":  "El primer reto",
-        "time":  "00:11 – 00:15",
-        "direction":  "P3 ensaya dos pasos en la calle despejada, se planta en su marca y dice la frase con orgullo. La cámara permanece fuera de su trayectoria.",
-        "shots":  [
-                      {
-                          "id":  "03-A",
-                          "time":  "00:11 – 00:12",
                           "title":  "Terrestre · Plano entero",
                           "camera":  "−4° · giro 25° · altura 1,3 m",
                           "voice":  "",
                           "line":  "",
-                          "action":  "P3 avanza desde el fondo. Encuadra el árbol sin hojas y enfoca el cuerpo en movimiento.",
+                          "action":  "P2 avanza desde el fondo. Encuadra el árbol sin hojas y enfoca el cuerpo en movimiento.",
                           "h":  "Árbol a la derecha y calle en diagonal.",
                           "v":  "Camino centrado, poco cielo y pies visibles.",
                           "audio":  "Grava seca y dos pulsos de música."
                       },
                       {
-                          "id":  "03-B",
-                          "time":  "00:12 – 00:14",
+                          "id":  "02-B",
+                          "time":  "00:08 – 00:10",
                           "title":  "Terrestre · Plano medio",
-                          "camera":  "0° · giro 0° · ojos de P3 · distancia 1,7 m",
-                          "voice":  "P3 · Niño 2",
-                          "line":  "«¡Por nuestra cultura!»",
-                          "action":  "P3 se detiene y mira directo al objetivo. Mantén foco en ojos y horizonte nivelado.",
+                          "camera":  "0° · giro 0° · ojos de P2 · distancia 1,7 m",
+                          "voice":  "P2 · Niño 1",
+                          "line":  "«¡Yo corro por deporte!»",
+                          "action":  "P2 se detiene y mira directo al objetivo. Mantén foco en ojos y horizonte nivelado.",
                           "h":  "Ubica el rostro al tercio derecho, sin postes detrás.",
                           "v":  "Alinea la fuga de la calle con el hombro, no con la cabeza.",
-                          "audio":  "Subraya «nuestra» con la voz. Rótulo breve «6K»."
+                          "audio":  "Acentúa «yo» para responder a P1. Rótulo breve «6K»."
                       },
                       {
-                          "id":  "03-C",
-                          "time":  "00:14 – 00:15",
+                          "id":  "02-C",
+                          "time":  "00:10 – 00:11",
                           "title":  "GoPro · Paso rasante",
                           "camera":  "+5° · giro 90° · altura 20 cm",
                           "voice":  "",
                           "line":  "",
-                          "action":  "Cámara fija fuera de la línea de carrera. P3 cruza a 1 m. Foco fijo, revisa el detalle de la grava.",
+                          "action":  "Cámara fija fuera de la línea de carrera. P2 cruza a 1 m. Foco fijo, revisa el detalle de la grava.",
                           "h":  "Cruce de izquierda a derecha.",
                           "v":  "Dos zancadas en diagonal hacia el fondo.",
-                          "audio":  "Corta del crujido de grava al de hojas."
+                          "audio":  "Enlaza la pisada en la grava con la entrada de P3 por el césped."
+                      }
+                  ]
+    },
+    {
+        "id":  "03",
+        "mediaId":  "02",
+        "place":  "Letras de Rioja",
+        "name":  "Nuestra cultura",
+        "time":  "00:11 – 00:15",
+        "direction":  "P3 levanta la mano desde el césped. Mira al lente y señala las letras al decir «nuestra cultura». Mantén al elenco lejos de la calzada.",
+        "shots":  [
+                      {
+                          "id":  "03-A",
+                          "time":  "00:11 – 00:12",
+                          "title":  "Terrestre · Plano general",
+                          "camera":  "+5° · giro 30° · altura 1 m",
+                          "voice":  "",
+                          "line":  "",
+                          "action":  "Desde el jardín, encuadra las letras y las palmeras. Foco en RIOJA. P3 entra por la izquierda.",
+                          "h":  "Incluye «Bienvenidos» y la línea de palmeras.",
+                          "v":  "Retrocede sobre el césped hasta que entre RIOJA. Omite la palabra inferior si hace falta.",
+                          "audio":  "Entra percusión con el paso. Conserva el viento en las palmas."
+                      },
+                      {
+                          "id":  "03-B",
+                          "time":  "00:12 – 00:14",
+                          "title":  "Terrestre · Plano medio corto",
+                          "camera":  "0° · giro 0° · ojos de P3 · distancia 1,5 m",
+                          "voice":  "P3 · Niño 2",
+                          "line":  "«¡Por nuestra cultura!»",
+                          "action":  "P3 responde con una sonrisa y la mano arriba. Foco al ojo, cámara quieta. Baja el trípode a su altura.",
+                          "h":  "P3 al tercio izquierdo y letras a la derecha.",
+                          "v":  "Rostro centrado. Deja espacio para que entre la mano.",
+                          "audio":  "Subraya «nuestra» con la voz. Evita que el tránsito tape la frase."
+                      },
+                      {
+                          "id":  "03-C",
+                          "time":  "00:14 – 00:15",
+                          "title":  "Terrestre · Perfil en movimiento",
+                          "camera":  "0° · giro 90° · altura 90 cm",
+                          "voice":  "",
+                          "line":  "",
+                          "action":  "P3 baja la mano y arranca por el césped. Paneo corto a la derecha siguiendo el torso.",
+                          "h":  "Deja dos tercios delante de P3.",
+                          "v":  "Sigue el hombro y conserva la mano dentro del cuadro.",
+                          "audio":  "Corta al tronco que oculta a P4. Anticipa el sonido de las hojas."
                       }
                   ]
     },
